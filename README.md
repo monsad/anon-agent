@@ -17,26 +17,26 @@ PESEL, NIP, nazwiska, firmy, adresy i kwoty zamieniają się w znaczniki. Claude
 
 ---
 
-## 💡 Problem, który rozwiązuje
+##  Problem, który rozwiązuje
 
 AI świetnie analizuje umowy, ale kancelarie, działy prawne, księgowość i HR zwykle nie mogą wysyłać danych klientów do chmury. Ręczne zaczernianie dokumentów zabiera godziny, a po nim AI nie ma już kontekstu: nie wie, kto jest kim.
 
 **AnonAgent łączy jedno z drugim.** Każda osoba i firma dostaje stały znacznik, więc Claude dalej rozumie strukturę umowy („`[PERSON_bd1079f1]` reprezentuje `[ORG_51c0e2aa]`”), ale nigdy nie widzi, kim są.
 
 ```
-📄 Oryginał      Wykonawca: Jan Kowalski, PESEL 44051401458, wynagrodzenie 125 000,00 zł
-🛡️ Widzi Claude   Wykonawca: [PERSON_bd1079f1], PESEL [PESEL_7e6fd4d5], wynagrodzenie [AMOUNT_c3277461]
-✅ Wynik         Wykonawca: Jan Kowalski, PESEL 44051401458, wynagrodzenie 125 000,00 zł  + komentarze Claude
+ Oryginał      Wykonawca: Jan Kowalski, PESEL 44051401458, wynagrodzenie 125 000,00 zł
+Widzi Claude   Wykonawca: [PERSON_bd1079f1], PESEL [PESEL_7e6fd4d5], wynagrodzenie [AMOUNT_c3277461]
+Wynik         Wykonawca: Jan Kowalski, PESEL 44051401458, wynagrodzenie 125 000,00 zł  + komentarze Claude
 ```
 
 ## ⚙️ Jak to działa
 
 ```mermaid
 flowchart LR
-    A["📁 1_wejscie<br/>oryginały"] -->|pseudonimizacja<br/>na Twoim dysku| B["🛡️ 2_bezpieczne<br/>tylko znaczniki"]
-    B <-->|czyta, komentuje,<br/>pisze raporty| C(("🤖 Claude"))
-    B -->|przywrócenie danych<br/>na Twoim dysku| D["✅ 3_wyjscie<br/>gotowe dokumenty"]
-    K[("🔑 .mapa.json<br/>nie opuszcza komputera")] -.-> B
+    A[" 1_wejscie<br/>oryginały"] -->|pseudonimizacja<br/>na Twoim dysku| B[" 2_bezpieczne<br/>tylko znaczniki"]
+    B <-->|czyta, komentuje,<br/>pisze raporty| C((" Claude"))
+    B -->|przywrócenie danych<br/>na Twoim dysku| D["3_wyjscie<br/>gotowe dokumenty"]
+    K[(" .mapa.json<br/>nie opuszcza komputera")] -.-> B
     K -.-> D
 ```
 
@@ -45,20 +45,20 @@ flowchart LR
 3. **Claude** pracuje wyłącznie na tej kopii: analizuje ryzyka, dodaje komentarze Worda, pisze raport.
 4. **Przywracanie** podstawia prawdziwe dane i zapisuje gotowy plik w `3_wyjscie`. Claude dostaje tylko potwierdzenie, nigdy treść.
 
-## ✨ Co potrafi
+##  Co potrafi
 
 | | |
 |---|---|
-| 🇵🇱 **Zrobiony dla polskich dokumentów** | PESEL, NIP, REGON i IBAN sprawdzane sumą kontrolną, KRS, dowód osobisty, kody pocztowe, telefony +48, kwoty także „słownie” |
-| 🧠 **Rozpoznaje ludzi i firmy** | model spaCy `pl_core_news_md` z obsługą odmiany, firmy po formie prawnej (sp. z o.o., S.A.), adresy |
-| 🔗 **Spójne znaczniki** | ta sama osoba to zawsze ten sam znacznik (HMAC z lokalnym sekretem), więc Claude widzi, kto jest kim |
-| 📝 **Word zostaje Wordem** | podmiana na poziomie XML: pogrubienia, tabele, style i numeracja bez zmian |
-| 💬 **Komentarze Claude w Wordzie** | uwagi trafiają jako natywne komentarze przy właściwych akapitach |
-| 📊 **DOCX, XLSX, PDF, TXT, MD** | w Excelu ukrywany jest tekst, liczby w komórkach zostają do obliczeń |
-| 📖 **Własny słownik** | `anonagent dodaj PERSON "Jan Kowalski"`: nazwy, których wykrywacz nie złapał, będą ukrywane zawsze |
-| 🖱️ **Dla osób nietechnicznych** | instalacja jednym plikiem `.mcpb`, foldery wybierane przyciskiem w ustawieniach |
+|  **Zrobiony dla polskich dokumentów** | PESEL, NIP, REGON i IBAN sprawdzane sumą kontrolną, KRS, dowód osobisty, kody pocztowe, telefony +48, kwoty także „słownie” |
+|  **Rozpoznaje ludzi i firmy** | model spaCy `pl_core_news_md` z obsługą odmiany, firmy po formie prawnej (sp. z o.o., S.A.), adresy |
+|  **Spójne znaczniki** | ta sama osoba to zawsze ten sam znacznik (HMAC z lokalnym sekretem), więc Claude widzi, kto jest kim |
+|  **Word zostaje Wordem** | podmiana na poziomie XML: pogrubienia, tabele, style i numeracja bez zmian |
+|  **Komentarze Claude w Wordzie** | uwagi trafiają jako natywne komentarze przy właściwych akapitach |
+|  **DOCX, XLSX, PDF, TXT, MD** | w Excelu ukrywany jest tekst, liczby w komórkach zostają do obliczeń |
+|  **Własny słownik** | `anonagent dodaj PERSON "Jan Kowalski"`: nazwy, których wykrywacz nie złapał, będą ukrywane zawsze |
+|  **Dla osób nietechnicznych** | instalacja jednym plikiem `.mcpb`, foldery wybierane przyciskiem w ustawieniach |
 
-## 🔒 Bezpieczeństwo w szczegółach
+##  Bezpieczeństwo w szczegółach
 
 Do modelu trafia tylko to, co przeszło przez pseudonimizację. Kilka rzeczy, o które łatwo się potknąć, jest obsłużonych wprost:
 
@@ -75,7 +75,7 @@ Wszystko to jest pokryte testami regresyjnymi (`tests/anonagent/test_security.py
 > [!IMPORTANT]
 > To **pseudonimizacja**, nie anonimizacja w rozumieniu RODO: z mapą da się odtworzyć dane, więc kopia wciąż jest daną osobową. Wykrywanie jest automatyczne i może coś przeoczyć. Przy ważnych dokumentach przejrzyj wersję z `2_bezpieczne`, zanim poprosisz Claude o analizę.
 
-## 🚀 Instalacja (2 minuty)
+##  Instalacja (2 minuty)
 
 **[⬇ Pobierz anon-agent.zip](https://github.com/monsad/anon-agent/releases/latest/download/anon-agent.zip)** i rozpakuj go (prawy przycisk → Wyodrębnij wszystko).
 
@@ -106,7 +106,7 @@ Ta droga jest najbezpieczniejsza, bo nazwa pliku nie trafia do rozmowy. Możesz 
 > [!WARNING]
 > **Nie dołączaj dokumentu spinaczem do czatu.** Wtedy trafia do Claude bez pseudonimizacji.
 
-## 🧰 Narzędzia MCP
+##  Narzędzia MCP
 
 | Narzędzie | Co robi |
 |---|---|
