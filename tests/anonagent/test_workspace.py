@@ -50,7 +50,7 @@ def test_docx_round_trip_keeps_formatting_and_hides_data(ws):
     for secret in ("Kowalski", PESEL, NIP, "125 000"):
         assert secret not in text
         assert secret not in _all_text(safe)
-    assert docx.Document(str(safe)).core_properties.author == ""
+    assert "Kowalski" not in docx.Document(str(safe)).core_properties.author  # znacznik, wraca przy restore
     assert docx.Document(str(safe)).paragraphs[0].runs[1].bold  # znacznik osoby w pogrubionym runie
 
     ws.add_comment("DOK_001.docx", "Kara umowna", "Ryzyko: wysoka kara dla [PERSON] — negocjować.")
